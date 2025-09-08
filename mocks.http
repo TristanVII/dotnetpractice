@@ -1,0 +1,27 @@
+GET http://localhost:5008/games/1
+
+###
+DELETE http://localhost:5008/games/10
+
+
+###
+POST http://localhost:5008/games
+Content-Type: application/json
+
+{
+    "name": "game4",
+    "genre": "mock",
+    "price": "abc",
+    "releaseDate": "2001-02-03"
+}
+
+###
+PUT http://localhost:5008/games/1
+Content-Type: application/json
+
+{
+    "name": "new-game1",
+    "genre": "mock",
+    "price": 99.00,
+    "releaseDate": "2001-02-03"
+}

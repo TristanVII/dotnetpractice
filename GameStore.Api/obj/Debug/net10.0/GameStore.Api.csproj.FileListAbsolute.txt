@@ -25,3 +25,4 @@
 /Users/csx/build/dotnetpractice/GameStore.Api/obj/Debug/net10.0/GameStore.Api.pdb
 /Users/csx/build/dotnetpractice/GameStore.Api/obj/Debug/net10.0/GameStore.Api.genruntimeconfig.cache
 /Users/csx/build/dotnetpractice/GameStore.Api/obj/Debug/net10.0/ref/GameStore.Api.dll
+/Users/csx/build/dotnetpractice/GameStore.Api/obj/Debug/net10.0/GameStore.Api.sourcelink.json
