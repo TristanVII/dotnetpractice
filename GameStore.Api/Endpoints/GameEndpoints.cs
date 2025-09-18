@@ -1,5 +1,8 @@
 using System;
+using GameStore.Api.Data;
 using GameStore.Api.Dtos;
+using GameStore.Api.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameStore.Api.Endpoints;
 
@@ -17,20 +20,30 @@ public static class GameEndpoints
 
         var group = app.MapGroup("games").WithParameterValidation();
 
-        group.MapGet("/", () => games);
-
-        group.MapGet("/{id}", (int id) =>
+        group.MapGet("/", (GameStoreContext dbCtx) =>
         {
-            GameDto? game = games.Find(g => g.Id == id);
+            return dbCtx.Games
+                .Include(g => g.Genre)
+                .Select(g => g.ToDto(g.Genre))
+                .ToList();
+        }
 
+);
+
+        group.MapGet("/{id}", (GameStoreContext dbCtx, int id) =>
+        {
+            Game? game = dbCtx.Games.Find(id);
             return game is null ? Results.NotFound(404) : Results.Ok(game);
         })
         .WithName("GetGame");
-        group.MapPost("/", (CreateGameDto body) =>
+        group.MapPost("/", (CreateGameDto body, GameStoreContext dbCtx) =>
         {
-            var game = new GameDto(games.Count + 1, body.Name, body.Genre, body.Price, body.ReleaseDate);
-            games.Add(game);
-            return Results.CreatedAtRoute("GetGame", new { id = game.Id }, game);
+            var genre = dbCtx.Genres.Find(body.GenreId);
+            Game game = body.ToEntity(genre);
+            dbCtx.Games.Add(game);
+            dbCtx.SaveChanges();
+
+            return Results.CreatedAtRoute("GetGame", new { id = game.Id }, game.ToDto(genre));
         });
 
         group.MapPut("/{id}", (int id, UpdateGameDto body) =>
