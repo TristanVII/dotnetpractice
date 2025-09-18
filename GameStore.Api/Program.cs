@@ -8,5 +8,6 @@ builder.Services.AddSqlite<GameStoreContext>(dbConn);
 var app = builder.Build();
 
 app.RegisterGamesEndpoints();
+app.MigrateDb();
 
 app.Run();
